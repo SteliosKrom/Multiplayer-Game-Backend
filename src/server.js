@@ -1,11 +1,14 @@
 import express from 'express';
+import connectMongoDB from './config/database.js';
 import healthRoutes from './routes/healthRoutes.js';
-import connectMongoDB from './config/database.js'
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
+app.use(express.json());
 const PORT = 3000;
 
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
 app.get("/", function(req, res){
     res.send("Multiplayer Game Server is running!");
