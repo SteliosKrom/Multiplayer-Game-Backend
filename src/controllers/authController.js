@@ -35,21 +35,21 @@ async function registerUser(req, res)
         return;
     }
 
-    const foundUser = await User.findOne({
-        username: username
-    });
-
-    if (foundUser)
-    {
-        res.status(409).json({
-            status: "ERROR",
-            message: "Username already exists!" 
-        });
-        return;
-    }
-
     try 
     {
+        const foundUser = await User.findOne({
+            username: username
+        });
+
+        if (foundUser)
+        {
+            res.status(409).json({
+                status: "ERROR",
+                message: "Username already exists!" 
+            });
+            return;
+        }
+
         const hashedPassword = await bcrypt.hash(password, saltRounds);
 
         const doc = new User({ username: username, password: hashedPassword });
@@ -120,7 +120,7 @@ async function loginUser(req, res)
             return;
         }
 
-        const token = jwt.sign({ userID: foundUser.id }, jwtSecret, { expiresIn: '1h' });
+        const token = jwt.sign({ userId: foundUser.id }, jwtSecret, { expiresIn: '1h' });
 
         res.status(200).json({
             status: "OK",
