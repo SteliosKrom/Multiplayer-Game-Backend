@@ -11,6 +11,7 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 
 app.get("/", function(req, res){
+    // Send response!
     res.send("Multiplayer Game Server is running!");
 });
 
