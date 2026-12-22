@@ -19,6 +19,7 @@ async function connectMongoDB()
     catch (error)
     {
         console.error("Failed to connect: ", error);
+        throw error;
     }
 }
 
