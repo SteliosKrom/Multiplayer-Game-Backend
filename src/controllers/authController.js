@@ -14,6 +14,7 @@ if (!jwtSecret)
 async function registerUser(req, res)
 {
     const data = req.body;
+    
     const username = data.username;
     const password = data.password;
 
@@ -73,6 +74,7 @@ async function registerUser(req, res)
 async function loginUser(req, res)
 {
     const data = req.body;
+
     const username = data.username;
     const password = data.password;
 
