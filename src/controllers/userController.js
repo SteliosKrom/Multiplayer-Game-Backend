@@ -30,7 +30,6 @@ async function handleProfile(req, res)
             status: "ERROR",
             message: "Internal server error!"
         });
-        console.error("Error fetching user profile:", error.message);
     }
 }
 
